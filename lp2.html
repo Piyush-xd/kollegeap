@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LP-2: Global Management School - MBA & Executive Programs</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom styles for Inter font and general body aesthetics */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8; /* Light blue background */
+        }
+        /* Custom modal animation */
+        .modal-dialog {
+            transition: all 0.3s ease;
+            transform: scale(0.9);
+        }
+        .modal-enter { opacity: 0; }
+        .modal-enter-active { opacity: 1; transform: scale(1); }
+        .modal-exit { opacity: 1; transform: scale(1); }
+        .modal-exit-active { opacity: 0; transform: scale(0.9); }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Header & Hero Section -->
+    <header class="bg-red-700 shadow-xl sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <h1 class="text-2xl font-bold text-white">Global Management School</h1>
+            <button onclick="document.getElementById('form-section').scrollIntoView({ behavior: 'smooth' });"
+                class="hidden sm:inline-block bg-white text-red-700 font-semibold py-2 px-4 rounded-lg shadow-md hover:bg-gray-100 transition duration-300">
+                Secure Your Seat
+            </button>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto p-4 sm:p-6 lg:p-8">
+        
+        <!-- University Overview Section -->
+        <section class="mb-12">
+            <h2 class="text-4xl font-extrabold text-gray-800 mb-4">Launch Your Global Career with an MBA</h2>
+            <p class="text-lg text-gray-600 mb-6">
+                Accredited programs, 100% practical training, and a global alumni network. We prepare future leaders for the competitive world of business and finance.
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
+                <div class="bg-white p-6 rounded-xl shadow-lg border-t-4 border-red-500">
+                    <p class="text-3xl font-bold text-red-700">#3</p>
+                    <p class="text-sm text-gray-500 mt-1">MBA Ranking in India</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-lg border-t-4 border-red-500">
+                    <p class="text-3xl font-bold text-red-700">₹14 LPA</p>
+                    <p class="text-sm text-gray-500 mt-1">Highest Salary Offered</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-lg border-t-4 border-red-500">
+                    <p class="text-3xl font-bold text-red-700">10+</p>
+                    <p class="text-sm text-gray-500 mt-1">International Tie-ups</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Content & Form Layout -->
+        <div class="lg:flex lg:space-x-8">
+            
+            <!-- Left Column: Detailed Info & CTAs -->
+            <div class="lg:w-2/3 space-y-10">
+                
+                <!-- Courses & Placements -->
+                <section class="bg-white p-6 rounded-xl shadow-xl">
+                    <h3 class="text-2xl font-semibold text-gray-800 mb-4">MBA Specializations</h3>
+                    <ul class="space-y-3 text-gray-600">
+                        <li class="flex items-start">
+                            <span class="mr-2 text-red-700 font-bold">★</span>
+                            <span class="flex-1">MBA in Finance & Investment Banking</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="mr-2 text-red-700 font-bold">★</span>
+                            <span class="flex-1">MBA in Marketing & Digital Strategy</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="mr-2 text-red-700 font-bold">★</span>
+                            <span class="flex-1">MBA in Healthcare Management</span>
+                        </li>
+                    </ul>
+                    <div class="mt-6 flex flex-col sm:flex-row gap-4">
+                        <!-- Fees button - Now calls the specific function openFeesModal() -->
+                        <button id="fees-btn-2" class="flex-1 bg-blue-600 text-white font-bold py-3 px-4 rounded-lg shadow-lg hover:bg-blue-700 transition duration-300">
+                            Check Course-wise Fees (API Demo)
+                        </button>
+                        <a href="https://placehold.co/600x400/000000/FFFFFF?text=BROCHURE" target="_blank" class="flex-1 text-center bg-gray-600 text-white font-bold py-3 px-4 rounded-lg shadow-lg hover:bg-gray-700 transition duration-300">
+                            Download Prospectus
+                        </a>
+                    </div>
+                </section>
+
+                <!-- Facilities & Campus Life -->
+                <section class="bg-white p-6 rounded-xl shadow-xl">
+                    <h3 class="text-2xl font-semibold text-gray-800 mb-4">Career & Faculty</h3>
+                    <p class="text-gray-600">Our faculty includes business leaders and industry veterans with average experience of 15+ years. We focus on case studies, live projects, and mandatory internship programs. Placements are handled by a dedicated Career Services team, resulting in 95% placement in top MNCs.</p>
+                </section>
+            </div>
+
+            <!-- Right Column: Lead Form -->
+            <div id="form-section" class="lg:w-1/3 mt-10 lg:mt-0">
+                <div class="bg-white p-6 md:p-8 rounded-xl shadow-2xl border-2 border-red-500">
+                    <h3 class="text-2xl font-bold text-center text-red-700 mb-6">Request Callback for Admission</h3>
+                    
+                    <!-- Lead Form -->
+                    <form id="lead-form-2" class="space-y-4">
+                        
+                        <!-- Status/Error Message Display -->
+                        <div id="form-message-2" class="hidden p-3 rounded-lg text-center font-medium"></div>
+
+                        <div>
+                            <label for="fullName-2" class="block text-sm font-medium text-gray-700">Full Name</label>
+                            <input type="text" id="fullName-2" name="Full Name" required class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2 focus:border-red-500 focus:ring-red-500">
+                        </div>
+                        
+                        <div>
+                            <label for="email-2" class="block text-sm font-medium text-gray-700">Email</label>
+                            <input type="email" id="email-2" name="Email" required class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2 focus:border-red-500 focus:ring-red-500">
+                        </div>
+                        
+                        <div>
+                            <label for="phone-2" class="block text-sm font-medium text-gray-700">Phone Number (10-Digit India)</label>
+                            <input type="tel" id="phone-2" name="Phone Number" required pattern="[0-9]{10}" maxlength="10" title="Phone number must be exactly 10 digits" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2 focus:border-red-500 focus:ring-red-500">
+                        </div>
+
+                        <div>
+                            <label for="state-2" class="block text-sm font-medium text-gray-700">Current State</label>
+                            <select id="state-2" name="State" required class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2 focus:border-red-500 focus:ring-red-500">
+                                <option value="">Select State</option>
+                                <option value="MH">Maharashtra</option>
+                                <option value="DL">Delhi</option>
+                                <option value="KA">Karnataka</option>
+                                <option value="UP">Uttar Pradesh</option>
+                                <option value="OT">Other</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label for="course-2" class="block text-sm font-medium text-gray-700">Program Interested</label>
+                            <select id="course-2" name="Course Interested" required class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2 focus:border-red-500 focus:ring-red-500">
+                                <option value="">Select Program</option>
+                                <option value="MBA_FIN">MBA Finance</option>
+                                <option value="MBA_MARK">MBA Marketing</option>
+                                <option value="Executive_PG">Executive PGDM</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="intakeYear-2" class="block text-sm font-medium text-gray-700">Intake Year</label>
+                            <select id="intakeYear-2" name="Intake Year" required class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2 focus:border-red-500 focus:ring-red-500">
+                                <option value="">Select Year</option>
+                                <option value="2025">2025</option>
+                                <option value="2026">2026</option>
+                            </select>
+                        </div>
+
+                        <div class="flex items-start">
+                            <input id="consent-2" name="Consent" type="checkbox" required class="h-4 w-4 text-red-600 border-gray-300 rounded focus:ring-red-500">
+                            <label for="consent-2" class="ml-2 block text-sm text-gray-900">
+                                I confirm I have read the <a href="#" class="text-red-600 hover:text-red-800 font-medium">Privacy Policy</a> and agree to receive communications.
+                            </label>
+                        </div>
+
+                        <button type="submit" id="submit-btn-2" class="w-full flex justify-center items-center bg-red-700 text-white font-bold py-3 px-4 rounded-lg shadow-xl hover:bg-red-800 transition duration-300 disabled:bg-red-400">
+                            <span id="submit-text-2">Apply Now</span>
+                            <svg id="loading-spinner-2" class="animate-spin -ml-1 mr-3 h-5 w-5 text-white hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                            </svg>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <!-- Fees Modal Structure (LP2) -->
+    <div id="fees-modal-2" class="fixed inset-0 bg-gray-900 bg-opacity-75 hidden flex items-center justify-center p-4 z-[100]">
+        <!-- IMPORTANT: Added modal-dialog class to target for animation -->
+        <div id="fees-modal-dialog-2" class="bg-white rounded-xl shadow-2xl max-w-lg w-full p-6 modal-dialog modal-enter">
+            <div class="flex justify-between items-start mb-4">
+                <h4 class="text-2xl font-bold text-red-700">MBA Program Fees</h4>
+                <!-- Updated button to call the dedicated close function -->
+                <button onclick="closeFeesModal()" class="text-gray-400 hover:text-gray-600 transition duration-150">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+            
+            <div id="modal-content-2">
+                <!-- Loading state -->
+                <div id="modal-loading-2" class="text-center py-8">
+                    <svg class="animate-spin h-8 w-8 text-red-600 mx-auto" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
+                    <p class="mt-3 text-gray-600">Loading program fee structure...</p>
+                </div>
+
+                <!-- Content will be injected here -->
+                <div id="modal-fee-details-2" class="hidden">
+                    <p class="text-gray-700 mb-4">Dynamic Fee Ranges for Management Programs (from API):</p>
+                    <ul id="fees-list-2" class="space-y-3">
+                        <!-- Fees data populated by JS -->
+                    </ul>
+                    <p class="mt-4 text-sm text-red-500">*Fees do not include hostel or exam charges.</p>
+                </div>
+                
+                <!-- Error state - Now includes a more helpful message -->
+                <div id="modal-error-2" class="hidden text-center py-8">
+                    <p class="text-red-600 font-bold mb-2">❌ Error: Could not load fee details.</p>
+                    <p class="text-sm text-gray-600">This often means the API server isn't running, or there is a **CORS security error** when viewing the page from a local file. Please check the **Browser Console** for details!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<script>
+    // --- Configuration Constants ---
+    // NOTE: Update these URLs with your actual Pipedream endpoint and local API server address.
+    const PIPEDREAM_URL_2 = 'https://eoqzqvdyz0o4wzp.m.pipedream.net'; 
+    const FEES_API_URL_2 = 'http://localhost:3000/api/fees'; // Using the same placeholder API endpoint
+    // ---------------------------------------------
+
+    // --- Element References ---
+    const form = document.getElementById('lead-form-2');
+    const formMessage = document.getElementById('form-message-2');
+    const submitBtn = document.getElementById('submit-btn-2');
+    const submitText = document.getElementById('submit-text-2');
+    const loadingSpinner = document.getElementById('loading-spinner-2');
+    const feesBtn = document.getElementById('fees-btn-2');
+    
+    // Modal-specific elements
+    const feesModal = document.getElementById('fees-modal-2');
+    const feesModalDialog = document.getElementById('fees-modal-dialog-2');
+    const modalLoading = document.getElementById('modal-loading-2');
+    const modalFeeDetails = document.getElementById('modal-fee-details-2');
+    const modalError = document.getElementById('modal-error-2');
+    const feesList = document.getElementById('fees-list-2');
+    
+    // --- Dedicated Modal Functions (Simpler and reliable for LP-2) ---
+    function openFeesModal() {
+        if (!feesModal || !feesModalDialog) return console.error("Modal elements not found.");
+
+        feesModal.classList.remove('hidden');
+        // Apply enter transition classes to the dialog element
+        feesModalDialog.classList.remove('modal-exit-active', 'modal-enter');
+        feesModalDialog.classList.add('modal-enter-active');
+    }
+
+    // Function to close the specific fees modal
+    function closeFeesModal() {
+        if (!feesModal || !feesModalDialog) return console.error("Modal elements not found.");
+
+        feesModalDialog.classList.remove('modal-enter-active');
+        feesModalDialog.classList.add('modal-exit-active');
+        
+        setTimeout(() => {
+            feesModal.classList.add('hidden');
+            feesModalDialog.classList.remove('modal-exit-active');
+            feesModalDialog.classList.add('modal-enter'); // Prepare for next open
+        }, 300); // Matches the CSS transition duration
+    }
+
+    // Utility function to toggle visibility of elements
+    function toggleElements(hide, show, message) {
+        hide.forEach(el => el.classList.add('hidden'));
+        show.forEach(el => el.classList.remove('hidden'));
+        if (message) show[0].innerHTML = message;
+    }
+
+    // --- Load Fee Data on Modal Button Click ---
+    feesBtn.addEventListener('click', async () => {
+        // Step 1: Open modal immediately
+        openFeesModal(); 
+        
+        // Step 2: Show loading state (spinner) immediately
+        toggleElements([modalFeeDetails, modalError], [modalLoading]);
+
+        try {
+            const response = await fetch(FEES_API_URL_2, {
+                method: 'GET',
+                headers: { 'Content-Type': 'application/json' },
+            });
+
+            if (!response.ok) {
+                throw new Error(`API returned non-success status: ${response.status}`);
+            }
+
+            const data = await response.json();
+
+            // Clear previous list items
+            feesList.innerHTML = '';
+            
+            // Populate modal with dynamic data
+            if (data.fees && Array.isArray(data.fees)) {
+                data.fees.forEach(course => {
+                    const listItem = document.createElement('li');
+                    listItem.className = 'text-gray-800 border-b pb-2 last:border-b-0';
+                    listItem.innerHTML = `
+                        <span class="font-semibold">${course.course}:</span> 
+                        <span class="text-blue-600">${course.range}</span> 
+                        (Duration: ${course.duration})
+                    `;
+                    feesList.appendChild(listItem);
+                });
+            } else {
+                 throw new Error("API returned invalid data structure. Expected 'fees' array.");
+            }
+
+            // Step 3: Success state: Hide loading, show details
+            toggleElements([modalLoading, modalError], [modalFeeDetails]);
+
+        } catch (error) {
+            console.error('Error fetching fees API on LP-2:', error);
+            // Step 3 (Alternate): Error state: Hide loading/details, show error message
+            toggleElements([modalLoading, modalFeeDetails], [modalError]);
+
+            // Provide context for the error
+            const messageEl = modalError.querySelector('p:last-child');
+            if (error instanceof TypeError && error.message.includes('Failed to fetch')) {
+                messageEl.textContent = "This is likely a network failure or CORS issue. Please confirm your API server is running (e.g., via `node server.js`) and check the browser console for specific errors.";
+            } else {
+                messageEl.textContent = `Details: ${error.message}. Check browser console for full trace.`;
+            }
+        }
+    });
+
+    // --- Form Submission Logic ---
+    form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        
+        // 1. Disable button and show loading state
+        submitBtn.disabled = true;
+        submitText.classList.add('hidden');
+        loadingSpinner.classList.remove('hidden');
+        formMessage.classList.add('hidden');
+        
+        // 2. Prepare Form Data
+        const formData = new FormData(form);
+        const payload = {};
+        for (const [key, value] of formData.entries()) {
+            if (key === 'Consent') {
+                payload[key] = true; 
+            } else {
+                payload[key] = value;
+            }
+        }
+        payload['Consent'] = formData.has('Consent'); 
+        payload['Source'] = 'LP-2: Global Management School'; 
+
+        try {
+            // 3. Send data to Pipedream endpoint
+            const response = await fetch(PIPEDREAM_URL_2, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': '*/*' 
+                },
+                body: JSON.stringify(payload),
+            });
+
+            if (response.ok) {
+                // SUCCESS
+                formMessage.className = 'p-3 rounded-lg text-center font-medium bg-green-100 text-green-700';
+                formMessage.innerHTML = '✅ Thank you! Your submission for Global Management School has been received.';
+                form.reset(); 
+            } else {
+                // ERROR 
+                throw new Error(`Pipedream returned non-ok status: ${response.status}`);
+            }
+
+        } catch (error) {
+            console.error('Form submission failed on LP-2:', error);
+            // FAIL
+            formMessage.className = 'p-3 rounded-lg text-center font-medium bg-red-100 text-red-700';
+            formMessage.innerHTML = '❌ Submission failed. Please check your network and try again.';
+            
+        } finally {
+            // 4. Reset button and show message
+            submitBtn.disabled = false;
+            submitText.classList.remove('hidden');
+            loadingSpinner.classList.add('hidden');
+            formMessage.classList.remove('hidden');
+            
+            // Scroll to the message
+            formMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+    });
+</script>
+
+</body>
+</html>

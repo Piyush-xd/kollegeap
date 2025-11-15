@@ -1,0 +1,26 @@
+{
+    "university_profile": {
+        "name": "Global Tech University",
+        "accreditation": "NAAC A++",
+        "locations": [
+            {"city": "Bangalore", "status": "Main Campus"},
+            {"city": "Pune", "status": "Satellite Campus"}
+        ],
+        "contact_details": {
+            "admissions": "admissions@globaltech.edu",
+            "phone": "+91-9876543210"
+        },
+        "faculty": [
+            {
+                "name": "Dr. A. Sharma",
+                "specialization": "Artificial Intelligence",
+                "publications_count": 45
+            },
+            {
+                "name": "Prof. R. Iyer",
+                "specialization": "Marketing Strategy",
+                "publications_count": 22
+            }
+        ]
+    }
+}

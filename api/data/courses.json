@@ -1,0 +1,7 @@
+{
+    "courses": [
+        {"id": 101, "name": "Computer Science Engineering", "department": "Tech"},
+        {"id": 205, "name": "Business Administration", "department": "Management"},
+        {"id": 310, "name": "Electrical Engineering", "department": "Tech"}
+    ]
+}

@@ -1,0 +1,21 @@
+{
+    "status": "success",
+    "last_updated": "2025-11-15",
+    "fees": [
+        {
+            "course": "B.Tech CSE",
+            "range": "₹2,50,000 - ₹3,00,000 per annum",
+            "duration": "4 Years"
+        },
+        {
+            "course": "M.Tech AI/ML",
+            "range": "₹1,80,000 - ₹2,20,000 per annum",
+            "duration": "2 Years"
+        },
+        {
+            "course": "MBA",
+            "range": "₹3,50,000 - ₹4,00,000 per annum",
+            "duration": "2 Years"
+        }
+    ]
+}
